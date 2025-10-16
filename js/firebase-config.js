@@ -1,0 +1,22 @@
+// js/firebase-config.js
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+// 🔧 GANTI DENGAN DATA PUNYA KAMU
+const firebaseConfig = {
+  apiKey: "AIzaSyDGpe37IdXSAMJGjEbYubG-bNw-VCZMA5M",
+  authDomain: "abskuy-ead7d.firebaseapp.com",
+  projectId: "abskuy-ead7d",
+  storageBucket: "abskuy-ead7d.firebasestorage.app",
+  messagingSenderId: "1090490706097",
+  appId: "1:1090490706097:web:0812a39082c5e3a7b19a90",
+  measurementId: "G-7K867073VH"
+};
+
+// ✅ Inisialisasi Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// Export supaya bisa digunakan di file lain
+export { auth, provider };
