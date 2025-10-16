@@ -1,0 +1,671 @@
+/* === RESET & DASAR === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+}
+
+/* === NAVBAR === */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navbar img {
+  height: 50px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #007bff;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger div {
+  width: 28px;
+  height: 3px;
+  background-color: #333;
+  margin: 4px;
+  border-radius: 2px;
+}
+
+/* === RESPONSIVE NAV === */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #ffffff;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    border-top: 1px solid #e5e5e5;
+    padding: 15px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links li {
+    text-align: center;
+  }
+
+  .nav-links li a {
+    font-size: 18px;
+    padding: 10px 0;
+  }
+}
+
+.content {
+  padding: 80px;
+  text-align: center;
+}
+
+/* === HERO SECTION === */
+.hero {
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(to bottom, #8a7a4f, #7a7971);
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.hero-content p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.hero-content .btn {
+  background: orange;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.hero-content .btn:hover {
+  background: #e69500;
+}
+
+/* === EXPLORE SECTION === */
+.explore {
+  background: linear-gradient(to bottom, #fff9e6, #ffffff);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.explore h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.card {
+  background: #fff;
+  width: 180px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.icon {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* === INFORMASI SECTION === */
+.informasi-section {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #fff3cd, #fff2c6); /* perbaikan di sini */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+
+}
+
+.informasi-container {
+  background: white;
+  max-width: 800px;
+  width: 100%;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.informasi-container h1 {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #000;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.informasi-container h2 {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #222;
+}
+
+.informasi-container p {
+  margin-top: 8px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.informasi-container ul {
+  margin-top: 10px;
+  margin-left: 20px;
+}
+
+.informasi-container li {
+  margin-bottom: 8px;
+  color: #222;
+}
+
+/* === TEAM SECTION === */
+.team-section {
+  background: linear-gradient(to bottom, #fff2c6, #fff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 10px;
+}
+
+.team-container {
+  text-align: center;
+}
+
+.team-container h1 {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.team-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.team-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  width: 150px;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+}
+
+.team-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.team-card h2 {
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: #000;
+}
+
+.team-card p {
+  font-size: 10px;
+  color: #555;
+  margin-top: 2px;
+}
+
+/* === TAMBAHAN UNTUK STRUKTUR HIRARKI === */
+.level-title {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #333;
+  font-weight: 600;
+  border-bottom: 2px solid #ffcc00;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+/* Jarak antar level agar tampak bertingkat */
+.team-level {
+  margin-bottom: 30px;
+}
+
+.team-level:first-of-type {
+  margin-top: 20px;
+}
+
+/* Responsif tetap aman di layar kecil */
+@media (max-width: 600px) {
+  .team-card {
+    width: 160px;
+  }
+
+  .team-card img {
+    height: 180px;
+  }
+
+  .level-title {
+    font-size: 18px;
+  }
+}
+
+
+/* === KONTAK SECTION === */
+.contact-section {
+  background: linear-gradient(to bottom, #fff2c6, #fff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.contact-container {
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+}
+
+.contact-container h1 {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.contact-container p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.contact-box {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: left;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+}
+
+.contact-box h3 {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.contact-box p {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.social-buttons a {
+  text-decoration: none;
+  color: white;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.facebook { background: #3b5998; }
+.instagram { background: #e1306c; }
+.twitter { background: #1da1f2; }
+
+.social-buttons a:hover {
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+@media (max-width: 600px) {
+  .contact-box {
+    padding: 15px;
+  }
+  .social-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* === LATAR BELAKANG HALAMAN === */
+body {
+  background: linear-gradient(to bottom, #fff2c6, #ffffff);
+  min-height: 100vh;
+}
+
+/* === REPORT ABSENSI === */
+.report-wrap {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  background: linear-gradient(to bottom, #fff2c6, #fff);
+  border-radius: 12px; /* opsional, agar tampak lembut di tepi */
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 20px;
+}
+
+.report-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  min-height: 450px;
+}
+
+.report-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.report-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafafa;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.report-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.report-table2 {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.report-table2 th,
+.report-table2 td {
+  border-bottom: 1px solid #eee;
+  padding: 8px;
+  text-align: left;
+}
+
+.report-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.report-controls select,
+.report-controls input[type=date] {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.report-controls button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.report-controls button:hover {
+  background: #0056b3;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+canvas {
+  max-width: 100%;
+  display: block;
+}
+
+#ChartPie {
+  max-width: 400px;
+  max-height: 400px;
+  margin: 0 auto;
+}
+
+#ChartBar {
+  max-width: 600px;
+  max-height: 300px;
+  margin: 20px auto;
+}
+
+@media (max-width: 900px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#ChartPie,
+#ChartBar {
+  width: 100%;
+  height: 300px;
+}
+
+.charts,
+.two {
+  align-items: flex-start;
+}
+
+/* === PROFIL === */
+.profil-section {
+  background: linear-gradient(to bottom, #fff2c6, #fff);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 60px 20px;
+}
+
+.profil-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.profil-container {
+  background: #fff;
+  padding: 80px 60px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 700px;
+  width: 100%;
+}
+
+.profil-container h1 {
+  display: none;
+  font-size: 26px;
+}
+
+.profil-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.profil-foto {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+}
+
+.profil-info {
+  text-align: left;
+}
+
+.profil-info h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+}
+
+.profil-info p {
+  font-size: 17px;
+  color: #444;
+  margin-top: 4px;
+}
+
+.logout-container {
+  margin-top: 10px;
+}
+
+.logout-btn {
+  background-color: #e63946;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #c71c2b;
+}
+
+@media (max-width: 600px) {
+  .profil-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profil-info {
+    text-align: center;
+  }
+}
+
+/* === FIX TAMBAHAN: ANTI GERAK / SCROLL HALUS === */
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 300px !important;
+  max-width: 100%;
+  max-height: 300px;
+}
+
+.charts,
+.report-card {
+  overflow: hidden;
+}

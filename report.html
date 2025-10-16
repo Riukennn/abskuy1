@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Absensi</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="home.html"><img src="images/logo2.png" alt="Logo"></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="informasi.html">Informasi</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="report.html" style="color:#007bff;">Report</a></li>
+      <li><a href="profil.html">Profil</a></li>
+    </ul>
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <div class="report-wrap">
+    <header>
+      <div>
+        <h1>Laporan Absensi</h1>
+        <div class="sub">Grafik & rekap harian karyawan — status: terlambat, tepat waktu, sakit, ijin, tidak hadir</div>
+      </div>
+      <div class="report-controls">
+        <label class="small">Pilih tanggal</label>
+        <input id="tanggal" type="date" />
+        <button id="refresh">Muat</button>
+      </div>
+    </header>
+
+    <div class="report-grid">
+      <main class="report-card">
+        <div class="charts">
+          <div class="two">
+            <div style="flex:1">
+              <h3>Distribusi Status Absensi</h3>
+              <canvas id="ChartPie"></canvas>
+            </div>
+            <div style="width:300px">
+              <h3>Ringkasan</h3>
+              <div class="summary" id="summaryList"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Absensi per Jam (Contoh)</h3>
+            <canvas id="ChartBar"></canvas>
+          </div>
+
+          <!-- === Tambahan Statistik Pegawai === -->
+          <div class="stats-grid"
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:25px;">
+            <div class="card" style="background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+              <h3>👑 Pegawai Paling Rajin</h3>
+              <p id="palingRajin">Memuat data...</p>
+            </div>
+            <div class="card" style="background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+              <h3>⏰ Sering Telat</h3>
+              <p id="seringTelat">Memuat data...</p>
+            </div>
+            <div class="card" style="background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+              <h3>📝 Sering Izin</h3>
+              <p id="seringIzin">Memuat data...</p>
+            </div>
+            <div class="card" style="background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+              <h3>🩺 Sering Sakit</h3>
+              <p id="seringSakit">Memuat data...</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="report-card">
+        <h3>Rekap Absensi</h3>
+        <table class="report-table2">
+          <thead>
+            <tr><th>Nama</th><th>Status</th><th>Jam Masuk</th></tr>
+          </thead>
+          <tbody id="rekapTable"></tbody>
+        </table>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+  // =====================================================
+  // === MENU HAMBURGER ===
+  // =====================================================
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav-links");
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  }
+
+  // =====================================================
+  // === CHART.JS GRAFIK ABSENSI ===
+  // =====================================================
+  const ctxPie = document.getElementById("ChartPie");
+  if (ctxPie) {
+    new Chart(ctxPie, {
+      type: "pie",
+      data: {
+        labels: ["Tepat Waktu", "Telat", "Sakit", "Izin", "Tidak Hadir"],
+        datasets: [{
+          data: [60, 15, 10, 8, 7],
+          backgroundColor: ["#10b981","#f59e0b","#3b82f6","#8b5cf6","#ef4444"],
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" },
+          title: { display: true, text: "Rekap Kehadiran Bulan Ini" },
+        },
+      },
+    });
+  }
+
+  const ctxBar = document.getElementById("ChartBar");
+  if (ctxBar) {
+    new Chart(ctxBar, {
+      type: "bar",
+      data: {
+        labels: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"],
+        datasets: [
+          { label: "Tepat Waktu", data: [12,15,14,13,16], backgroundColor: "#10b981" },
+          { label: "Telat", data: [2,3,1,4,2], backgroundColor: "#f59e0b" },
+          { label: "Tidak Hadir", data: [1,0,2,1,0], backgroundColor: "#ef4444" },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } },
+        plugins: {
+          legend: { position: "bottom" },
+          title: { display: true, text: "Rekap Harian" },
+        },
+      },
+    });
+  }
+
+  // =====================================================
+  // === DATA ABSENSI (Contoh) ===
+  // =====================================================
+  const dataAbsensi = [
+    { nama: "Budi", status: "Tepat Waktu" },
+    { nama: "Andi", status: "Telat" },
+    { nama: "Siti", status: "Tepat Waktu" },
+    { nama: "Budi", status: "Tepat Waktu" },
+    { nama: "Siti", status: "Izin" },
+    { nama: "Rina", status: "Tepat Waktu" },
+    { nama: "Rina", status: "Tepat Waktu" },
+    { nama: "Andi", status: "Telat" },
+    { nama: "Siti", status: "Sakit" },
+    { nama: "Rina", status: "Izin" },
+    { nama: "Andi", status: "Telat" },
+    { nama: "Siti", status: "Sakit" },
+  ];
+
+  // =====================================================
+  // === HITUNG TOTAL STATUS PER PEGAWAI ===
+  // =====================================================
+  const statistik = {};
+  dataAbsensi.forEach(a => {
+    if (!statistik[a.nama]) statistik[a.nama] = { "Tepat Waktu": 0, Telat: 0, Izin: 0, Sakit: 0 };
+    if (statistik[a.nama][a.status] !== undefined) statistik[a.nama][a.status]++;
+  });
+
+  // Fungsi untuk ambil 3 pegawai teratas per kategori
+  function top3(kategori) {
+    return Object.entries(statistik)
+      .map(([nama, data]) => ({ nama, jumlah: data[kategori] }))
+      .sort((a, b) => b.jumlah - a.jumlah)
+      .slice(0, 3)
+      .filter(d => d.jumlah > 0)
+      .map(d => `${d.nama} — ${d.jumlah}x`)
+      .join(", ") || "Tidak ada data";
+  }
+
+  // =====================================================
+  // === TAMPILKAN KE HALAMAN ===
+  // =====================================================
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setText("palingRajin", top3("Tepat Waktu"));
+  setText("seringTelat", top3("Telat"));
+  setText("seringIzin", top3("Izin"));
+  setText("seringSakit", top3("Sakit"));
+
+  // =====================================================
+  // === LOGOUT FUNCTION ===
+  // =====================================================
+  function logout() {
+    if (confirm("Apakah Anda yakin ingin logout?")) {
+      window.location.href = "home.html";
+    }
+  }
+  </script>
+</body>
+</html>

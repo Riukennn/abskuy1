@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Pengguna</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="home.html"><img src="images/logo2.png" alt="Logo"></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="informasi.html">Informasi</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="report.html">Report</a></li>
+      <li><a href="profil.html" style="color:#007bff;">Profil</a></li>
+    </ul>
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- PROFIL SECTION -->
+  <section class="profil-section">
+    <!-- Tambahkan judul di luar kotak -->
+    <h1 class="profil-title">Profil Pengguna</h1>
+
+    <div class="profil-container">
+      <div class="profil-card">
+        <img src="images/tim1.jpg" alt="Foto Profil" class="profil-foto">
+        <div class="profil-info">
+          <h2>Fani Ferdiyanto</h2>
+          <p><strong>Email:</strong> fani@example.com</p>
+          <p><strong>Jabatan:</strong> Staff Operasional</p>
+          <p><strong>Nomor ID:</strong> EMP2025-001</p>
+        </div>
+      </div>
+
+      <div class="logout-container">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    function logout() {
+      alert("Anda telah logout.");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
